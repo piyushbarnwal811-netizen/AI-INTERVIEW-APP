@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const API_BASE_URL = (process.env.REACT_APP_BACKEND_URL || "http://localhost:8000").replace(/\/$/, "");
+const API_BASE_URL = (process.env.REACT_APP_BACKEND_URL || "https://ai-interview-app-1-nxas.onrender.com").replace(/\/$/, "");
 const AUTH_TOKEN_KEY = "intervue_auth_token";
 const AUTH_USER_KEY = "intervue_auth_user";
 const ACTIVE_SESSION_KEY = "intervue_active_session";

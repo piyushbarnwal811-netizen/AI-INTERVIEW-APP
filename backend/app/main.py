@@ -8,9 +8,16 @@ from app.routers.interview import router as interview_router
 
 app = FastAPI(title="AI Interviewer Backend")
 
+# CORS Configuration: यह लिस्ट तुम्हारे Vercel फ्रंटएंड को बैकएंड से बात करने की अनुमति देगी
+origins = [
+    "https://ai-interview-app-smoky.vercel.app",  # तुम्हारा लाइव Vercel लिंक
+    "http://localhost:3000",                      # लोकल React टेस्टिंग के लिए
+    "http://localhost:5173",                      # अगर Vite यूज़ कर रहे हो
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

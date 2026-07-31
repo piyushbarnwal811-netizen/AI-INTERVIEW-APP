@@ -43,10 +43,11 @@ Copy `backend/.env.example` to `backend/.env` and add your Gemini key:
 
 ```env
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 When `GEMINI_API_KEY` is present, question generation is strict AI mode. If Gemini fails, the backend returns an error instead of silently generating local fallback questions.
+`gemini-3.5-flash-lite` is the recommended default for fast question generation. You can use `gemini-3.5-flash`, but Google may return temporary 503 high-demand errors for that model.
 
 To email report cards automatically, add SMTP settings:
 

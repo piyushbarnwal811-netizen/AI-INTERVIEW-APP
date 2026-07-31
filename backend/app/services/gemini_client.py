@@ -18,14 +18,14 @@ def call_gemini(prompt: str, *, timeout: int = 30) -> str | None:
         return None
 
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{settings.gemini_model}:generateContent?key={settings.gemini_api_key}"
-    )
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings.gemini_model}:generateContent"
     request = urllib.request.Request(
         url,
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": settings.gemini_api_key,
+        },
         method="POST",
     )
     try:
@@ -47,6 +47,13 @@ def call_gemini(prompt: str, *, timeout: int = 30) -> str | None:
             "Gemini API request failed for model %s: %s",
             settings.gemini_model,
             error.reason,
+        )
+        return None
+    except TimeoutError as error:
+        logger.warning(
+            "Gemini API request timed out for model %s: %s",
+            settings.gemini_model,
+            error,
         )
         return None
     except (KeyError, TypeError, json.JSONDecodeError):

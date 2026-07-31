@@ -12,7 +12,10 @@ PLACEHOLDER_VALUES = {
     "your_email@example.com",
     "your_gemini_api_key_here",
     "your_key_here",
+    "your_model_here",
 }
+
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 def _get_str(name: str) -> str | None:
@@ -50,7 +53,7 @@ def _get_list(name: str, default: list[str]) -> list[str]:
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str | None = _get_str("GEMINI_API_KEY")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+    gemini_model: str = _get_str("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
     cors_origins: list[str] = field(
         default_factory=lambda: _get_list("CORS_ORIGINS", ["http://localhost:3000"])
     )
